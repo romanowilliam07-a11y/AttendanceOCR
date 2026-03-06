@@ -1,0 +1,4 @@
+flask
+supabase
+opencv-python
+pytesseract

@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Attendance System</title>
+</head>
+
+<body>
+
+<h1>Attendance Monitoring System</h1>
+
+<input id="lrn" placeholder="Enter LRN">
+
+<button onclick="scan()">Scan</button>
+
+<p id="result"></p>
+
+<script>
+
+function scan(){
+
+let lrn = document.getElementById("lrn").value
+
+fetch("/scan",{
+method:"POST",
+headers:{"Content-Type":"application/json"},
+body:JSON.stringify({lrn:lrn})
+})
+
+.then(res=>res.json())
+.then(data=>{
+document.getElementById("result").innerHTML=data.message
+})
+
+}
+
+</script>
+
+</body>
+</html>
